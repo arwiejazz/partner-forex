@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor Promosi IB Exness | Mitra Resmi & Panduan Trading</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        fintech: {
+                            bg: '#0B0E14',
+                            card: '#131823',
+                            cardHover: '#1A2130',
+                            border: '#1F2937',
+                            gold: '#F5B800',
+                            goldHover: '#D9A300',
+                            emerald: '#10B981',
+                            emeraldHover: '#059669'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0E14;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+        /* Custom Range Slider untuk Kalkulator IB */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #F5B800;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 0 10px rgba(245, 184, 0, 0.5);
+            border: 2px solid #0B0E14;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #1F2937;
+            border-radius: 999px;
+        }
+        .glass-panel {
+            background: rgba(19, 24, 35, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gold-glow {
+            box-shadow: 0 0 30px -5px rgba(245, 184, 0, 0.25);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-fintech-gold selection:text-black">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation & Mode Switcher -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-gray-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-fintech-gold to-amber-600 flex items-center justify-center text-black font-extrabold text-lg shadow-lg">
+                        EX
+                    </div>
+                    <div>
+                        <span class="font-bold text-white tracking-tight text-base sm:text-lg block leading-none">Mitra Trading <span class="text-fintech-gold">Exness</span></span>
+                        <span class="text-[11px] text-gray-400 font-medium">Edukasi & Pendampingan Trader</span>
+                    </div>
+                </div>
+                <span class="sm:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-fintech-emerald border border-emerald-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-fintech-emerald animate-pulse"></span> Aktif
+                </span>
+            </div>
+
+            <!-- Dual Mode Switcher -->
+            <div class="flex items-center bg-[#0B0E14] p-1 rounded-xl border border-gray-800 w-full sm:w-auto">
+                <button id="btn-tab-prospect" onclick="switchTab('prospect')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-fintech-gold text-black shadow">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <span>Tampilan Prospek</span>
+                </button>
+                <button id="btn-tab-partner" onclick="switchTab('partner')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-gray-400 hover:text-white">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    <span>Dasbor Partner IB</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: TAMPILAN PROSPEK (LANDING PAGE BIO UNTUK CALON TRADER)         -->
+    <!-- ===================================================================== -->
+    <main id="view-prospect" class="flex-1">
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6">
+            <!-- Ambient Glow -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-fintech-gold/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-fintech-card border border-gray-700/80 text-xs sm:text-sm text-gray-300 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-fintech-emerald"></span>
+                    <span>Akses Trading Global + Bimbingan Komunitas Gratis</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+                    Mulai Trading Forex & Emas Lebih Terarah Bersama <span class="text-transparent bg-clip-text bg-gradient-to-r from-fintech-gold to-amber-300">Exness</span>
+                </h1>
+
+                <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                    Nikmati eksekusi order super cepat, spread tipis pada XAUUSD, serta proses deposit & penarikan otomatis dalam hitungan menit. Dapatkan panduan teknis dan diskusi harian khusus anggota jaringan kami.
+                </p>
+
+                <!-- Primary CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto">
+                    <a href="https://one.toexness.com/a/xuddmk1ik9" target="_blank" rel="noopener noreferrer" data-ref-link class="w-full sm:w-auto flex-1 flex items-center justify-center gap-2.5 bg-fintech-gold hover:bg-fintech-goldHover text-black font-bold py-4 px-7 rounded-2xl transition-all transform hover:-translate-y-0.5 gold-glow text-sm sm:text-base">
+                        <span>Daftar Akun Exness Sekarang</span>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://wa.me/6285735496299?text=Halo%20Admin,%20saya%20tertarik%20daftar%20akun%20Exness%20dan%20ingin%20minta%20panduannya." target="_blank" rel="noopener noreferrer" data-wa-link class="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-fintech-emerald hover:bg-fintech-emeraldHover text-white font-semibold py-4 px-6 rounded-2xl transition-all text-sm sm:text-base shadow-lg shadow-emerald-950/50">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span>Tanya Panduan via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partner Code Box (Untuk Pendaftaran via Aplikasi Mobile) -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 mb-14">
+            <div class="bg-gradient-to-r from-[#131823] via-[#171E2C] to-[#131823] border border-fintech-gold/30 rounded-2xl p-5 sm:p-7 shadow-xl">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2 text-fintech-gold font-semibold text-xs uppercase tracking-wider">
+                            <i data-lucide="smartphone" class="w-4 h-4"></i>
+                            <span>Daftar Lewat Aplikasi Exness Trade?</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-bold text-white">Gunakan Kode Mitra (Partner Code) Berikut</h2>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-xl">
+                            Saat mengisi formulir pendaftaran di aplikasi HP, klik bagian <span class="text-gray-200 font-medium">"Kode Mitra / Partner Code (Opsional)"</span> lalu masukkan kode di samping agar akun Anda terhubung ke komunitas edukasi kami.
+                        </p>
+                    </div>
+
+                    <div class="w-full md:w-auto flex items-center justify-between md:justify-end gap-3 bg-[#0B0E14] border border-gray-700 px-4 py-3 rounded-xl">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-gray-500 block">Kode Mitra Resmi</span>
+                            <span id="prospect-partner-code" class="font-mono text-lg sm:text-xl font-bold text-fintech-gold tracking-wide select-all">xuddmk1ik9</span>
+                        </div>
+                        <button onclick="copyAsset('code')" class="flex items-center gap-1.5 bg-fintech-gold/15 hover:bg-fintech-gold/25 text-fintech-gold border border-fintech-gold/30 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all active:scale-95">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Salin Kode</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 Keunggulan Utama Exness -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 mb-16">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Mengapa Banyak Trader Memilih Exness?</h2>
+                <p class="text-sm sm:text-base text-gray-400">Infrastruktur trading modern yang dirancang untuk kenyamanan pemula maupun profesional.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <!-- Card 1 -->
+                <div class="bg-fintech-card border border-gray-800 hover:border-fintech-gold/40 rounded-2xl p-6 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-fintech-gold/10 text-fintech-gold flex items-center justify-center mb-4">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Deposit & WD Otomatis</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        Proses setor dan tarik dana ke bank lokal Indonesia maupun e-wallet diproses sistem otomatis 24/7 dalam hitungan menit.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-fintech-card border border-gray-800 hover:border-fintech-gold/40 rounded-2xl p-6 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-fintech-emerald flex items-center justify-center mb-4">
+                        <i data-lucide="trending-down" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Spread Tipis & Stabil</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        Biaya transaksi sangat kompetitif terutama pada pasangan emas (XAUUSD) dan mata uang utama (EURUSD, GBPUSD, USDJPY).
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-fintech-card border border-gray-800 hover:border-fintech-gold/40 rounded-2xl p-6 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4">
+                        <i data-lucide="coins" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Akun Cent Mulai $10</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        Cocok untuk pemula yang ingin melatih psikologi dan manajemen risiko dengan modal terjangkau sebelum masuk ke akun standar.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-fintech-card border border-gray-800 hover:border-fintech-gold/40 rounded-2xl p-6 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-4">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Bebas Biaya Swap</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        Tersedia fitur Bebas Swap (Free Swap) otomatis pada instrumen populer sehingga menahan posisi menginap lebih tenang.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panduan Interaktif: Pilih Tipe Akun yang Cocok -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 mb-16">
+            <div class="bg-fintech-card border border-gray-800 rounded-3xl p-6 sm:p-8">
+                <div class="text-center mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-fintech-gold">Panduan Pemula</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Pilih Tipe Akun Exness Sesuai Gaya Trading Anda</h2>
+                </div>
+
+                <!-- Account Type Selector Buttons -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 bg-[#0B0E14] p-1.5 rounded-2xl border border-gray-800 mb-6">
+                    <button onclick="selectAccountType('cent')" id="acc-btn-cent" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-fintech-gold text-black">
+                        Standard Cent
+                    </button>
+                    <button onclick="selectAccountType('standard')" id="acc-btn-standard" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-gray-400 hover:text-white">
+                        Standard
+                    </button>
+                    <button onclick="selectAccountType('pro')" id="acc-btn-pro" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-gray-400 hover:text-white">
+                        Raw / Pro
+                    </button>
+                </div>
+
+                <!-- Dynamic Account Details -->
+                <div id="account-detail-box" class="bg-[#0B0E14]/90 border border-gray-800 rounded-2xl p-5 sm:p-6">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3 Langkah Mudah Mulai Trading -->
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 mb-16">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">3 Langkah Mudah Bergabung</h2>
+                <p class="text-sm text-gray-400 mt-1">Proses pendaftaran hanya memakan waktu sekitar 5 menit.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-fintech-card border border-gray-800 rounded-2xl p-6 relative">
+                    <span class="w-8 h-8 rounded-full bg-fintech-gold text-black font-extrabold text-sm flex items-center justify-center mb-4">1</span>
+                    <h3 class="font-bold text-white text-base mb-2">Buka Akun via Tautan Resmi</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                        Klik tombol pendaftaran di halaman ini (atau gunakan kode mitra <span class="font-mono text-fintech-gold" data-code-text>xuddmk1ik9</span>), isi email aktif, dan buat kata sandi akun.
+                    </p>
+                    <a href="https://one.toexness.com/a/xuddmk1ik9" target="_blank" rel="noopener noreferrer" data-ref-link class="inline-flex items-center gap-1 text-xs font-semibold text-fintech-gold hover:underline">
+                        <span>Buka Halaman Daftar</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="bg-fintech-card border border-gray-800 rounded-2xl p-6 relative">
+                    <span class="w-8 h-8 rounded-full bg-fintech-gold text-black font-extrabold text-sm flex items-center justify-center mb-4">2</span>
+                    <h3 class="font-bold text-white text-base mb-2">Verifikasi & Deposit Mandiri</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                        Unggah foto KTP/SIM untuk verifikasi identitas (KYC), lalu lakukan deposit awal langsung ke akun Exness Anda melalui transfer bank lokal atau QRIS.
+                    </p>
+                </div>
+
+                <div class="bg-fintech-card border border-gray-800 rounded-2xl p-6 relative">
+                    <span class="w-8 h-8 rounded-full bg-fintech-emerald text-white font-extrabold text-sm flex items-center justify-center mb-4">3</span>
+                    <h3 class="font-bold text-white text-base mb-2">Konfirmasi & Gabung Komunitas</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                        Hubungi admin via WhatsApp untuk konfirmasi nomor akun trading Anda dan dapatkan akses grup diskusi, panduan MT4/MT5, serta edukasi harian.
+                    </p>
+                    <a href="https://wa.me/6285735496299?text=Halo%20Admin,%20saya%20sudah%20daftar%20Exness%20via%20link%20mitra%20dan%20ingin%20gabung%20grup%20edukasi." target="_blank" rel="noopener noreferrer" data-wa-link class="inline-flex items-center gap-1 text-xs font-semibold text-fintech-emerald hover:underline">
+                        <span>Chat WhatsApp Admin</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compliance & Risk Disclaimer Footer -->
+        <footer class="border-t border-gray-800 bg-[#080A0F] py-10 px-4 sm:px-6">
+            <div class="max-w-5xl mx-auto space-y-4">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-gray-800/80">
+                    <div>
+                        <span class="font-bold text-white text-sm">Mitra Introducing Broker (IB) Independen Exness</span>
+                        <p class="text-xs text-gray-400 mt-0.5">Kontak Bantuan WhatsApp: <span class="text-gray-200 font-mono" data-wa-display>085735496299</span> | Kode Mitra: <span class="text-fintech-gold font-mono" data-code-text>xuddmk1ik9</span></p>
+                    </div>
+                    <a href="https://wa.me/6285735496299?text=Halo%20Admin,%20saya%20ingin%20bertanya%20seputar%20trading%20di%20Exness." target="_blank" rel="noopener noreferrer" data-wa-link class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-white transition-all">
+                        <i data-lucide="headphones" class="w-4 h-4 text-fintech-emerald"></i>
+                        <span>Hubungi Admin</span>
+                    </a>
+                </div>
+
+                <div class="text-[11px] sm:text-xs text-gray-500 leading-relaxed space-y-2">
+                    <p>
+                        <strong class="text-gray-400">Peringatan Risiko (Risk Disclaimer):</strong> Perdagangan valuta asing (Forex) dan Contract for Difference (CFD) memiliki tingkat risiko tinggi terhadap modal Anda dan mungkin tidak sesuai untuk semua investor. Penggunaan leverage dapat memperbesar potensi keuntungan maupun kerugian. Pastikan Anda memahami sepenuhnya risiko yang terlibat dan hanya menggunakan dana dingin (dana yang siap menanggung risiko).
+                    </p>
+                    <p>
+                        <strong class="text-gray-400">Pernyataan Kepatuhan Mitra:</strong> Halaman ini dikelola oleh mitra afiliasi/Introducing Broker (IB) independen sebagai media informasi dan edukasi, bukan situs resmi perusahaan Exness. Kami <strong>tidak pernah menerima titipan dana investasi</strong>, tidak menawarkan jasa pengelolaan akun (joki trading), dan tidak menjanjikan keuntungan tetap. Seluruh proses deposit dan penarikan dana dilakukan secara mandiri oleh klien melalui portal resmi broker.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: DASBOR PARTNER IB (TOOLKIT PROMOSI & KALKULATOR KOMISI)        -->
+    <!-- ===================================================================== -->
+    <main id="view-partner" class="hidden flex-1 py-8 px-4 sm:px-6 max-w-6xl mx-auto w-full space-y-8">
+        
+        <!-- Header Banner Partner -->
+        <div class="bg-gradient-to-r from-fintech-card to-[#182030] border border-gray-800 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs font-semibold text-fintech-gold mb-1">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>WORKBENCH PROMOSI IB EXNESS</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-bold text-white">Pusat Aset Promosi, Copywriting & Simulasi Komisi</h1>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1">Salin tautan, template promosi harian, dan hitung proyeksi komisi jaringan Anda dengan cepat.</p>
+            </div>
+            <button onclick="toggleEditSettings()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs font-semibold text-white transition-all">
+                <i data-lucide="settings" class="w-4 h-4 text-fintech-gold"></i>
+                <span>Ubah Link / Nomor WA</span>
+            </button>
+        </div>
+
+        <!-- Panel Pengaturan Dinamis (Collapsible) -->
+        <div id="settings-panel" class="hidden bg-fintech-card border border-fintech-gold/40 rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-white text-base flex items-center gap-2">
+                    <i data-lucide="sliders" class="w-4 h-4 text-fintech-gold"></i>
+                    <span>Pengaturan Aset Mitra (Otomatis Memperbarui Seluruh Halaman & Template)</span>
+                </h3>
+                <button onclick="resetDefaultSettings()" class="text-xs text-red-400 hover:underline">Reset ke Default</button>
+            </div>
+            <p class="text-xs text-gray-400">
+                Gunakan fitur ini jika suatu saat domain Exness berubah dan Anda perlu mengganti tautan referral baru tanpa mengedit kode HTML. Perubahan tersimpan otomatis di browser Anda.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">Link Referral Exness</label>
+                    <input type="url" id="input-ref-link" class="w-full bg-[#0B0E14] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-mono focus:outline-none focus:border-fintech-gold">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">Kode Mitra (Partner Code)</label>
+                    <input type="text" id="input-partner-code" class="w-full bg-[#0B0E14] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-mono focus:outline-none focus:border-fintech-gold">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">Nomor WhatsApp (Format 08... atau 628...)</label>
+                    <input type="text" id="input-wa-number" class="w-full bg-[#0B0E14] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-mono focus:outline-none focus:border-fintech-gold">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="toggleEditSettings()" class="px-4 py-2 rounded-xl bg-gray-800 text-xs font-semibold text-gray-300 hover:text-white">Tutup</button>
+                <button onclick="saveCustomSettings()" class="px-5 py-2 rounded-xl bg-fintech-gold hover:bg-fintech-goldHover text-black text-xs font-bold">Simpan Perubahan</button>
+            </div>
+        </div>
+
+        <!-- Quick Copy Cards (3 Aset Utama) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Card Link Referral -->
+            <div class="bg-fintech-card border border-gray-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <div>
+                    <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i data-lucide="link" class="w-3.5 h-3.5 text-fintech-gold"></i> Link Referral Utama
+                    </span>
+                    <p id="dash-ref-link" class="font-mono text-xs sm:text-sm text-white break-all mt-2 bg-[#0B0E14] p-3 rounded-xl border border-gray-800">
+                        https://one.toexness.com/a/xuddmk1ik9
+                    </p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="copyAsset('link')" class="flex-1 flex items-center justify-center gap-2 bg-fintech-gold hover:bg-fintech-goldHover text-black font-bold py-2.5 px-4 rounded-xl text-xs transition-all">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Salin Link</span>
+                    </button>
+                    <a href="https://one.toexness.com/a/xuddmk1ik9" target="_blank" rel="noopener noreferrer" data-ref-link class="px-3.5 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 flex items-center justify-center" title="Tes Buka Link">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card Kode Mitra -->
+            <div class="bg-fintech-card border border-gray-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <div>
+                    <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i data-lucide="hash" class="w-3.5 h-3.5 text-fintech-gold"></i> Kode Mitra (Aplikasi HP)
+                    </span>
+                    <p id="dash-partner-code" class="font-mono text-base sm:text-lg font-bold text-fintech-gold mt-2 bg-[#0B0E14] p-3 rounded-xl border border-gray-800">
+                        xuddmk1ik9
+                    </p>
+                </div>
+                <button onclick="copyAsset('code')" class="w-full flex items-center justify-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs border border-gray-700 transition-all">
+                    <i data-lucide="copy" class="w-4 h-4 text-fintech-gold"></i>
+                    <span>Salin Kode Mitra</span>
+                </button>
+            </div>
+
+            <!-- Card Kontak WhatsApp -->
+            <div class="bg-fintech-card border border-gray-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <div>
+                    <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i data-lucide="phone" class="w-3.5 h-3.5 text-fintech-emerald"></i> Kontak WhatsApp Admin
+                    </span>
+                    <p id="dash-wa-number" class="font-mono text-base sm:text-lg font-bold text-fintech-emerald mt-2 bg-[#0B0E14] p-3 rounded-xl border border-gray-800">
+                        085735496299
+                    </p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="copyAsset('wa')" class="flex-1 flex items-center justify-center gap-2 bg-fintech-emerald/15 hover:bg-fintech-emerald/25 text-fintech-emerald border border-fintech-emerald/30 font-bold py-2.5 px-4 rounded-xl text-xs transition-all">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Salin Nomor WA</span>
+                    </button>
+                    <a href="https://wa.me/6285735496299" target="_blank" rel="noopener noreferrer" data-wa-link class="px-3.5 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 flex items-center justify-center" title="Tes Buka WA">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Template Copywriting Promosi Siap Pakai -->
+        <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-5 h-5 text-fintech-gold"></i>
+                        <span>Template Copywriting Siap Pakai</span>
+                    </h2>
+                    <p class="text-xs text-gray-400">Otomatis terisi dengan link referral, kode mitra, dan nomor WhatsApp Anda.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Template 1: Bio TikTok / IG -->
+                <div class="bg-fintech-card border border-gray-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-pink-500/10 text-pink-400 text-xs font-semibold">1. Bio Profil TikTok & Instagram</span>
+                            <span class="text-[11px] text-gray-500">Maks. 150 Karakter</span>
+                        </div>
+                        <textarea id="tpl-bio" rows="5" readonly class="w-full bg-[#0B0E14] border border-gray-800 rounded-xl p-3.5 text-xs sm:text-sm text-gray-200 leading-relaxed focus:outline-none resize-none"></textarea>
+                    </div>
+                    <button onclick="copyTextarea('tpl-bio', 'Template Bio Profil')" class="w-full flex items-center justify-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-all">
+                        <i data-lucide="copy" class="w-4 h-4 text-fintech-gold"></i>
+                        <span>Salin Bio Profil</span>
+                    </button>
+                </div>
+
+                <!-- Template 2: Caption Edukasi -->
+                <div class="bg-fintech-card border border-gray-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-xs font-semibold">2. Caption Konten Edukasi & Manajemen Risiko</span>
+                            <span class="text-[11px] text-gray-500">Reels / TikTok / Shorts</span>
+                        </div>
+                        <textarea id="tpl-caption" rows="5" readonly class="w-full bg-[#0B0E14] border border-gray-800 rounded-xl p-3.5 text-xs sm:text-sm text-gray-200 leading-relaxed focus:outline-none resize-none"></textarea>
+                    </div>
+                    <button onclick="copyTextarea('tpl-caption', 'Caption Edukasi')" class="w-full flex items-center justify-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-all">
+                        <i data-lucide="copy" class="w-4 h-4 text-fintech-gold"></i>
+                        <span>Salin Caption Konten</span>
+                    </button>
+                </div>
+
+                <!-- Template 3: Broadcast Telegram / WA -->
+                <div class="bg-fintech-card border border-gray-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-fintech-emerald text-xs font-semibold">3. Pesan Sambutan Grup Telegram / Broadcast WA</span>
+                            <span class="text-[11px] text-gray-500">Pin Message Grup</span>
+                        </div>
+                        <textarea id="tpl-welcome" rows="6" readonly class="w-full bg-[#0B0E14] border border-gray-800 rounded-xl p-3.5 text-xs sm:text-sm text-gray-200 leading-relaxed focus:outline-none resize-none"></textarea>
+                    </div>
+                    <button onclick="copyTextarea('tpl-welcome', 'Pesan Sambutan Grup')" class="w-full flex items-center justify-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-all">
+                        <i data-lucide="copy" class="w-4 h-4 text-fintech-gold"></i>
+                        <span>Salin Pesan Sambutan</span>
+                    </button>
+                </div>
+
+                <!-- Template 4: Skrip Balas Chat WA Pemula -->
+                <div class="bg-fintech-card border border-gray-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-fintech-gold text-xs font-semibold">4. Skrip Balas Chat WhatsApp Prospek Pemula</span>
+                            <span class="text-[11px] text-gray-500">Fast Response WA</span>
+                        </div>
+                        <textarea id="tpl-reply" rows="6" readonly class="w-full bg-[#0B0E14] border border-gray-800 rounded-xl p-3.5 text-xs sm:text-sm text-gray-200 leading-relaxed focus:outline-none resize-none"></textarea>
+                    </div>
+                    <button onclick="copyTextarea('tpl-reply', 'Skrip Balas Chat WA')" class="w-full flex items-center justify-center gap-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-all">
+                        <i data-lucide="copy" class="w-4 h-4 text-fintech-gold"></i>
+                        <span>Salin Skrip Balas WA</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Kalkulator Simulasi Komisi IB Exness -->
+        <section class="bg-fintech-card border border-gray-800 rounded-3xl p-6 sm:p-8">
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-fintech-emerald">Perencanaan Target Jaringan</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Kalkulator Simulasi Komisi IB Exness</h2>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1">
+                    Simulasikan potensi pendapatan bulanan berdasarkan jumlah klien aktif, volume transaksi mingguan, level komisi Exness, dan skema pembagian auto-rebate.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Sliders Control -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Slider 1: Jumlah Klien Aktif -->
+                    <div class="bg-[#0B0E14] p-4 rounded-2xl border border-gray-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs sm:text-sm font-semibold text-gray-200">Jumlah Klien Aktif Trading</label>
+                            <span id="val-clients" class="font-mono font-bold text-fintech-gold text-sm sm:text-base">25 Klien</span>
+                        </div>
+                        <input type="range" id="slider-clients" min="1" max="200" value="25" oninput="calculateIB()" class="w-full">
+                        <div class="flex justify-between text-[10px] text-gray-500 mt-1">
+                            <span>1 Klien</span>
+                            <span>100 Klien</span>
+                            <span>200 Klien</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider 2: Rata-rata Lot per Minggu -->
+                    <div class="bg-[#0B0E14] p-4 rounded-2xl border border-gray-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs sm:text-sm font-semibold text-gray-200">Rata-rata Volume per Klien / Minggu</label>
+                            <span id="val-lots" class="font-mono font-bold text-fintech-gold text-sm sm:text-base">2.0 Lot</span>
+                        </div>
+                        <input type="range" id="slider-lots" min="0.5" max="20" step="0.5" value="2" oninput="calculateIB()" class="w-full">
+                        <div class="flex justify-between text-[10px] text-gray-500 mt-1">
+                            <span>0.5 Lot</span>
+                            <span>10 Lot</span>
+                            <span>20 Lot</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider 3: Level Partner Exness (20% - 40%) -->
+                    <div class="bg-[#0B0E14] p-4 rounded-2xl border border-gray-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs sm:text-sm font-semibold text-gray-200">Level Komisi Partner Exness</label>
+                            <span id="val-tier" class="font-mono font-bold text-fintech-emerald text-sm sm:text-base">33% (Bronze - ~$6.6/lot)</span>
+                        </div>
+                        <select id="select-tier" onchange="calculateIB()" class="w-full bg-fintech-card border border-gray-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-fintech-gold">
+                            <option value="20">Partner Standar — 20% dari Spread (~$4.00 / lot XAUUSD)</option>
+                            <option value="25">Advanced Partner — 25% dari Spread (~$5.00 / lot XAUUSD)</option>
+                            <option value="33" selected>Bronze Partner — 33% dari Spread (~$6.60 / lot XAUUSD)</option>
+                            <option value="35">Silver Partner — 35% dari Spread (~$7.00 / lot XAUUSD)</option>
+                            <option value="37">Gold Partner — 37% dari Spread (~$7.40 / lot XAUUSD)</option>
+                            <option value="40">Brilliant Partner — 40% dari Spread (~$8.00 / lot XAUUSD)</option>
+                        </select>
+                    </div>
+
+                    <!-- Slider 4: Persentase Auto-Rebate ke Klien -->
+                    <div class="bg-[#0B0E14] p-4 rounded-2xl border border-gray-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs sm:text-sm font-semibold text-gray-200">Auto-Rebate Dibagikan ke Klien</label>
+                            <span id="val-rebate" class="font-mono font-bold text-blue-400 text-sm sm:text-base">50% (Cashback Klien)</span>
+                        </div>
+                        <input type="range" id="slider-rebate" min="0" max="80" step="10" value="50" oninput="calculateIB()" class="w-full">
+                        <div class="flex justify-between text-[10px] text-gray-500 mt-1">
+                            <span>0% (Tanpa Rebate)</span>
+                            <span>50% (Seimbang)</span>
+                            <span>80% (Agresif)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Output Card -->
+                <div class="lg:col-span-5 bg-gradient-to-b from-[#161D2B] to-[#0E131D] border border-fintech-gold/30 rounded-2xl p-6 space-y-5 shadow-2xl">
+                    <div class="border-b border-gray-800 pb-4">
+                        <span class="text-xs text-gray-400 uppercase tracking-wider block">Estimasi Pendapatan Bersih IB / Bulan</span>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <span id="res-net-usd" class="text-3xl sm:text-4xl font-extrabold text-fintech-gold font-mono">$660.00</span>
+                            <span class="text-xs text-gray-400">USD / bulan</span>
+                        </div>
+                        <p id="res-net-idr" class="text-sm font-semibold text-fintech-emerald mt-1">≈ Rp 10.560.000 / bulan</p>
+                    </div>
+
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Total Volume Bulanan (4 Minggu):</span>
+                            <span id="res-total-lots" class="font-mono font-semibold text-white">200.0 Lot</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Komisi Kotor IB (Gross):</span>
+                            <span id="res-gross-usd" class="font-mono font-semibold text-white">$1,320.00</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Auto-Rebate ke Klien:</span>
+                            <span id="res-rebate-usd" class="font-mono font-semibold text-blue-400">-$660.00</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#0B0E14]/80 rounded-xl p-3.5 border border-gray-800/80 text-[11px] text-gray-400 leading-relaxed">
+                        *Asumsi perhitungan menggunakan rata-rata spread standar pada instrumen populer seperti XAUUSD (~$20 spread dasar per lot) dengan kurs referensi Rp 16.000/USD. Besaran aktual bergantung pada instrumen dan tipe akun klien.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Application Logic -->
+    <script>
+        // Default Data Utama Partner IB
+        const DEFAULT_CONFIG = {
+            refLink: 'https://one.toexness.com/a/xuddmk1ik9',
+            partnerCode: 'xuddmk1ik9',
+            waRaw: '085735496299'
+        };
+
+        let currentConfig = { ...DEFAULT_CONFIG };
+
+        // Data Tipe Akun Exness untuk Tab 1
+        const ACCOUNT_TYPES = {
+            cent: {
+                badge: 'Paling Direkomendasikan untuk Pemula',
+                title: 'Akun Standard Cent',
+                desc: 'Saldo dan transaksi dihitung dalam satuan sen ($10 tampil sebagai 1.000 USC). Sangat ideal untuk melatih disiplin manajemen risiko di pasar riil dengan modal minim.',
+                minDeposit: '$10 (≈ Rp 160.000)',
+                spread: 'Mulai 0.3 pip',
+                commission: 'Gratis Komisi ($0)',
+                leverage: 'Hingga 1:Unlimited'
+            },
+            standard: {
+                badge: 'Paling Populer untuk Trader Reguler',
+                title: 'Akun Standard',
+                desc: 'Akun serbaguna yang kaya fitur dengan eksekusi pasar stabil tanpa biaya komisi per transaksi. Cocok untuk day trading maupun swing trading.',
+                minDeposit: '$10 (≈ Rp 160.000)',
+                spread: 'Mulai 0.2 pip',
+                commission: 'Gratis Komisi ($0)',
+                leverage: 'Hingga 1:Unlimited'
+            },
+            pro: {
+                badge: 'Khusus Scalper & Trader Berpengalaman',
+                title: 'Akun Raw Spread / Pro',
+                desc: 'Menawarkan spread sangat tipis mulai dari 0.0 pip pada pasangan mata uang utama dan emas dengan kecepatan eksekusi instan.',
+                minDeposit: '$200 (≈ Rp 3.200.000)',
+                spread: 'Mulai 0.0 pip',
+                commission: 'Hingga $3.50 per sisi/lot',
+                leverage: 'Hingga 1:Unlimited'
+            }
+        };
+
+        // Helper: Format nomor WA ke format internasional 628...
+        function formatWaInternational(num) {
+            let clean = num.replace(/\D/g, '');
+            if (clean.startsWith('0')) {
+                clean = '62' + clean.substring(1);
+            } else if (!clean.startsWith('62')) {
+                clean = '62' + clean;
+            }
+            return clean;
+        }
+
+        // Load config dari localStorage jika ada
+        function loadConfig() {
+            try {
+                const saved = localStorage.getItem('ib_exness_config_v1');
+                if (saved) {
+                    currentConfig = { ...DEFAULT_CONFIG, ...JSON.parse(saved) };
+                }
+            } catch (e) {
+                console.warn('Gagal membaca localStorage:', e);
+            }
+            applyConfigToDOM();
+        }
+
+        // Terapkan data config ke seluruh elemen & template
+        function applyConfigToDOM() {
+            const waIntl = formatWaInternational(currentConfig.waRaw);
+            const defaultWaMsg = encodeURIComponent('Halo Admin, saya tertarik daftar akun Exness dan ingin minta panduan komunitas.');
+            const fullWaUrl = `https://wa.me/${waIntl}?text=${defaultWaMsg}`;
+
+            // Update semua anchor referral
+            document.querySelectorAll('[data-ref-link]').forEach(el => {
+                el.href = currentConfig.refLink;
+            });
+
+            // Update semua anchor WhatsApp
+            document.querySelectorAll('[data-wa-link]').forEach(el => {
+                el.href = fullWaUrl;
+            });
+
+            // Update teks kode mitra & nomor WA
+            document.querySelectorAll('[data-code-text]').forEach(el => {
+                el.textContent = currentConfig.partnerCode;
+            });
+            document.querySelectorAll('[data-wa-display]').forEach(el => {
+                el.textContent = currentConfig.waRaw;
+            });
+
+            // Update elemen spesifik
+            document.getElementById('prospect-partner-code').textContent = currentConfig.partnerCode;
+            document.getElementById('dash-ref-link').textContent = currentConfig.refLink;
+            document.getElementById('dash-partner-code').textContent = currentConfig.partnerCode;
+            document.getElementById('dash-wa-number').textContent = currentConfig.waRaw;
+
+            // Isi form pengaturan
+            document.getElementById('input-ref-link').value = currentConfig.refLink;
+            document.getElementById('input-partner-code').value = currentConfig.partnerCode;
+            document.getElementById('input-wa-number').value = currentConfig.waRaw;
+
+            // Generate ulang template copywriting
+            updateCopywritingTemplates();
+        }
+
+        // Generate 4 Template Copywriting Dinamis
+        function updateCopywritingTemplates() {
+            const { refLink, partnerCode, waRaw } = currentConfig;
+
+            document.getElementById('tpl-bio').value = 
+`📊 Edukasi Trading Forex & XAUUSD dari Nol
+🛡️ Fokus Manajemen Risiko & Psikologi
+🎁 Daftar Exness + Bimbingan Komunitas 👇
+🔗 ${refLink}`;
+
+            document.getElementById('tpl-caption').value = 
+`Banyak pemula gagal di trading bukan karena strateginya salah, tapi karena ukuran lot terlalu besar dari modal.
+
+Mulai biasakan ukur risiko maksimal 1-2% per transaksi. Kalau baru belajar, manfaatkan akun Cent dulu supaya mental terlatih tanpa tekanan besar.
+
+Mau belajar bareng dan gabung grup diskusi harian?
+👉 Daftar akun Exness di sini: ${refLink}
+👉 Kode Mitra (jika daftar lewat aplikasi): ${partnerCode}
+👉 Tanya panduan via WhatsApp: ${waRaw}
+
+*Trading mengandung risiko. Selalu gunakan manajemen risiko yang bijak.`;
+
+            document.getElementById('tpl-welcome').value = 
+`Selamat datang di Komunitas Edukasi Trading! 📈
+
+Bagi rekan-rekan yang ingin bertransaksi bersama dengan kondisi spread tipis dan penarikan otomatis 24/7, silakan gunakan fasilitas kemitraan kami:
+
+1️⃣ Link Pendaftaran Resmi Exness:
+${refLink}
+
+2️⃣ Kode Mitra (Jika daftar lewat aplikasi HP):
+${partnerCode}
+
+3️⃣ Konfirmasi Akun & Bantuan Panduan (WhatsApp):
+${waRaw}
+
+Catatan Penting: Admin tidak pernah menerima titipan dana atau jasa joki trading. Semua deposit dan penarikan dilakukan mandiri oleh masing-masing trader.`;
+
+            document.getElementById('tpl-reply').value = 
+`Halo Kak! Terima kasih sudah menghubungi kami 😊
+
+Untuk mulai trading di Exness dan bergabung ke grup edukasi harian, langkahnya sangat mudah:
+
+1. Buka link pendaftaran berikut: ${refLink}
+(Jika mendaftar lewat aplikasi Exness Trade di HP, masukkan Kode Mitra: ${partnerCode})
+2. Lakukan verifikasi identitas (KTP/SIM) di dalam akun.
+3. Jika sudah selesai daftar, infokan ke saya nomor akun trading-nya agar langsung saya masukkan ke grup diskusi & panduan pemula.
+
+Ada bagian yang ingin ditanyakan dulu, Kak?`;
+        }
+
+        // Switcher antara Tab Prospek & Tab Partner
+        function switchTab(tabName) {
+            const viewProspect = document.getElementById('view-prospect');
+            const viewPartner = document.getElementById('view-partner');
+            const btnProspect = document.getElementById('btn-tab-prospect');
+            const btnPartner = document.getElementById('btn-tab-partner');
+
+            if (tabName === 'prospect') {
+                viewProspect.classList.remove('hidden');
+                viewPartner.classList.add('hidden');
+
+                btnProspect.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-fintech-gold text-black shadow';
+                btnPartner.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-gray-400 hover:text-white';
+            } else {
+                viewProspect.classList.add('hidden');
+                viewPartner.classList.remove('hidden');
+
+                btnPartner.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-fintech-gold text-black shadow';
+                btnProspect.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-gray-400 hover:text-white';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Selector Tipe Akun di Tab 1
+        function selectAccountType(type) {
+            ['cent', 'standard', 'pro'].forEach(key => {
+                const btn = document.getElementById(`acc-btn-${key}`);
+                if (key === type) {
+                    btn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-fintech-gold text-black';
+                } else {
+                    btn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-gray-400 hover:text-white';
+                }
+            });
+
+            const data = ACCOUNT_TYPES[type];
+            const box = document.getElementById('account-detail-box');
+            box.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between gap-6">
+                    <div class="space-y-3 flex-1">
+                        <span class="inline-block px-3 py-1 rounded-full bg-fintech-emerald/15 text-fintech-emerald text-xs font-semibold">
+                            ${data.badge}
+                        </span>
+                        <h3 class="text-xl font-bold text-white">${data.title}</h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">${data.desc}</p>
+                        <div class="pt-2">
+                            <a href="${currentConfig.refLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-fintech-gold hover:bg-fintech-goldHover text-black font-bold py-2.5 px-5 rounded-xl text-xs sm:text-sm transition-all">
+                                <span>Buka ${data.title}</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 md:w-72 shrink-0">
+                        <div class="bg-fintech-card p-3.5 rounded-xl border border-gray-800">
+                            <span class="text-[11px] text-gray-500 block">Deposit Minimal</span>
+                            <span class="text-xs sm:text-sm font-bold text-white mt-0.5 block">${data.minDeposit}</span>
+                        </div>
+                        <div class="bg-fintech-card p-3.5 rounded-xl border border-gray-800">
+                            <span class="text-[11px] text-gray-500 block">Spread</span>
+                            <span class="text-xs sm:text-sm font-bold text-fintech-emerald mt-0.5 block">${data.spread}</span>
+                        </div>
+                        <div class="bg-fintech-card p-3.5 rounded-xl border border-gray-800">
+                            <span class="text-[11px] text-gray-500 block">Komisi</span>
+                            <span class="text-xs sm:text-sm font-bold text-white mt-0.5 block">${data.commission}</span>
+                        </div>
+                        <div class="bg-fintech-card p-3.5 rounded-xl border border-gray-800">
+                            <span class="text-[11px] text-gray-500 block">Leverage</span>
+                            <span class="text-xs sm:text-sm font-bold text-fintech-gold mt-0.5 block">${data.leverage}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Toggle Panel Pengaturan Aset
+        function toggleEditSettings() {
+            const panel = document.getElementById('settings-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        // Simpan Pengaturan ke localStorage
+        function saveCustomSettings() {
+            const newLink = document.getElementById('input-ref-link').value.trim();
+            const newCode = document.getElementById('input-partner-code').value.trim();
+            const newWa = document.getElementById('input-wa-number').value.trim();
+
+            if (!newLink || !newCode || !newWa) {
+                showToast('Harap isi seluruh kolom pengaturan terlebih dahulu.', 'error');
+                return;
+            }
+
+            currentConfig = {
+                refLink: newLink,
+                partnerCode: newCode,
+                waRaw: newWa
+            };
+
+            try {
+                localStorage.setItem('ib_exness_config_v1', JSON.stringify(currentConfig));
+            } catch (e) {
+                console.warn(e);
+            }
+
+            applyConfigToDOM();
+            selectAccountType('cent');
+            toggleEditSettings();
+            showToast('Pengaturan aset mitra berhasil disimpan & diperbarui!');
+        }
+
+        // Reset ke pengaturan default awal
+        function resetDefaultSettings() {
+            currentConfig = { ...DEFAULT_CONFIG };
+            try {
+                localStorage.removeItem('ib_exness_config_v1');
+            } catch (e) {
+                console.warn(e);
+            }
+            applyConfigToDOM();
+            selectAccountType('cent');
+            showToast('Aset mitra dikembalikan ke pengaturan awal.');
+        }
+
+        // Fungsi Salin Teks Universal (Kompatibel Iframe)
+        function copyToClipboard(text, label) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} berhasil disalin ke clipboard!`);
+            } catch (err) {
+                showToast(`Gagal menyalin ${label}. Silakan salin manual.`, 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyAsset(type) {
+            if (type === 'link') {
+                copyToClipboard(currentConfig.refLink, 'Link Referral Exness');
+            } else if (type === 'code') {
+                copyToClipboard(currentConfig.partnerCode, 'Kode Mitra');
+            } else if (type === 'wa') {
+                copyToClipboard(currentConfig.waRaw, 'Nomor WhatsApp');
+            }
+        }
+
+        function copyTextarea(elementId, label) {
+            const el = document.getElementById(elementId);
+            if (el) {
+                copyToClipboard(el.value, label);
+            }
+        }
+
+        // Kalkulator Simulasi Komisi IB Exness
+        function calculateIB() {
+            const clients = parseInt(document.getElementById('slider-clients').value, 10);
+            const weeklyLots = parseFloat(document.getElementById('slider-lots').value);
+            const tierPercent = parseInt(document.getElementById('select-tier').value, 10);
+            const rebatePercent = parseInt(document.getElementById('slider-rebate').value, 10);
+
+            // Asumsi rata-rata spread standar XAUUSD = $20 per lot
+            const avgBaseSpreadUsd = 20;
+            const commissionPerLot = avgBaseSpreadUsd * (tierPercent / 100);
+            const monthlyLots = clients * weeklyLots * 4;
+            const grossCommissionUsd = monthlyLots * commissionPerLot;
+            const rebateSharedUsd = grossCommissionUsd * (rebatePercent / 100);
+            const netCommissionUsd = grossCommissionUsd - rebateSharedUsd;
+            const netCommissionIdr = netCommissionUsd * 16000;
+
+            // Update labels
+            document.getElementById('val-clients').textContent = `${clients} Klien`;
+            document.getElementById('val-lots').textContent = `${weeklyLots.toFixed(1)} Lot`;
+            
+            const tierNames = {
+                20: 'Partner',
+                25: 'Advanced',
+                33: 'Bronze',
+                35: 'Silver',
+                37: 'Gold',
+                40: 'Brilliant'
+            };
+            document.getElementById('val-tier').textContent = `${tierPercent}% (${tierNames[tierPercent]} - ~$${commissionPerLot.toFixed(2)}/lot)`;
+            document.getElementById('val-rebate').textContent = rebatePercent === 0 ? '0% (Tanpa Rebate)' : `${rebatePercent}% (Cashback Klien)`;
+
+            // Update hasil
+            document.getElementById('res-total-lots').textContent = `${monthlyLots.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Lot`;
+            document.getElementById('res-gross-usd').textContent = `$${grossCommissionUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('res-rebate-usd').textContent = `-$${rebateSharedUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('res-net-usd').textContent = `$${netCommissionUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('res-net-idr').textContent = `≈ Rp ${Math.round(netCommissionIdr).toLocaleString('id-ID')} / bulan`;
+        }
+
+        // Notifikasi Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderColor = type === 'error' ? 'border-red-500/50 text-red-200' : 'border-fintech-emerald/50 text-white';
+            const iconColor = type === 'error' ? 'text-red-400' : 'text-fintech-emerald';
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 bg-[#131823] border ${borderColor} px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-medium transition-all transform translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 ${iconColor} shrink-0"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            loadConfig();
+            selectAccountType('cent');
+            calculateIB();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
